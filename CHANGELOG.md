@@ -8,7 +8,7 @@ Moves to the native 1.5.0 SDKs: fixes for HealthKit sync and background uploads 
 
 ### Changed
 
-- iOS: `getDemographic` now resolves with `null` when the profile has no demographic stored, matching Android. Previously it threw a `PlatformException` ("Requested Sahha Demographic not available") and reported the call to Sahha error telemetry. Real errors still throw as before.
+- iOS: `getDemographic` now resolves with `null` when the profile has no demographic stored, matching Android. Previously it threw a `PlatformException`. Real errors still throw as before.
 - iOS: HealthKit sync runs at most four queries at once across all sensors, so a launch with many enabled sensors no longer queries HealthKit for all of them at the same time.
 - iOS: device lock and unlock events upload at high priority, alongside health data.
 - Android: diagnostic reports are queued and sent when the network is available; a report that fails because the device is offline is no longer logged as an error.
