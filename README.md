@@ -327,6 +327,8 @@ static Future<String?> getProfileToken() async
 static Future<String?> getDemographic() async
 ```
 
+Resolves with the profile's demographic as a JSON string, or with `null` when no demographic is stored for the profile. Errors from the Sahha SDK are thrown as a `PlatformException`.
+
 **Example usage**:
 ```dart
 SahhaFlutter.getDemographic()

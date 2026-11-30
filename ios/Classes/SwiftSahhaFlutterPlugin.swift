@@ -186,9 +186,9 @@ public class SwiftSahhaFlutterPlugin: NSObject, FlutterPlugin {
                     result(FlutterError(code: "Sahha Error", message: encodingError.localizedDescription, details: nil))
                 }
             } else {
-                let message: String = "Requested Sahha Demographic not available"
-                Sahha.postError(framework: .flutter, message: message, path: "SwiftSahhaFlutterPlugin", method: "getDemographic", body: body)
-                result(FlutterError(code: "Sahha Error", message: message, details: nil))
+                // No demographic stored for this profile: resolve with null and no
+                // error, the same as the Android bridge.
+                result(nil)
             }
         }
     }
