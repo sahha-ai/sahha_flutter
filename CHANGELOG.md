@@ -1,3 +1,42 @@
+## 1.5.0
+
+Moves to the native 1.5.0 SDKs: fixes for HealthKit sync and background uploads on iOS (including iOS 27), and for memory use and sync reliability with Health Connect on Android.
+
+### Added
+
+- iOS: HealthKit query timeout reports now include the page size, sync progress, query-slot usage and app state, so a slow sync can be diagnosed from the Sahha dashboard.
+
+### Changed
+
+- iOS: `getDemographic` now resolves with `null` when the profile has no demographic stored, matching Android. Previously it threw a `PlatformException`. Real errors still throw as before.
+- iOS: HealthKit sync runs at most four queries at once across all sensors, so a launch with many enabled sensors no longer queries HealthKit for all of them at the same time.
+- iOS: device lock and unlock events upload at high priority, alongside health data.
+- Android: diagnostic reports are queued and sent when the network is available; a report that fails because the device is offline is no longer logged as an error.
+- Android: only one sync cycle runs at a time; a sync requested while another is running runs as a follow-up cycle.
+- The example app builds and launches with Xcode 27 and the iOS 27 SDK (UIScene lifecycle, pod deployment targets raised to iOS 15.0).
+- Updated iOS to 1.5.0 — check release notes https://github.com/sahha-ai/sahha-ios/releases
+- Updated Android to 1.5.0 — check release notes https://github.com/sahha-ai/sahha-android-sdk/releases
+
+### Fixed
+
+- iOS: a health data type no longer stops collecting for good after a large deletion in Apple Health (such as a sync app rewriting its history); collection continues past the deleted records.
+- iOS: a sensor whose HealthKit query keeps timing out now fetches smaller pages instead of retrying the same query, so it keeps making progress.
+- iOS: the app is no longer terminated when a HealthKit background sync or background upload outlasts its background time; unsent data stays queued for the next upload.
+- iOS 27: a permission request made straight after another one (including two `enableSensors` calls in a row for new sensors) now shows its Health sheet and completes, instead of failing after two minutes.
+- iOS: data collected on a background wake is uploaded once, and data queued just as an upload finished is sent straight away.
+- iOS: a failed or interrupted upload no longer leaves duplicate copies of the batch in the on-device retry queue.
+- iOS: a profile with no demographic stored now gets its gender and birth date filled in from Apple Health where the user has allowed it, instead of logging an error on every launch.
+- Android: no more out-of-memory crashes on devices with a large Health Connect backlog; data is read and uploaded page by page, and an interrupted first sync resumes where it stopped.
+- Android: Health Connect records are no longer lost when a sync is stopped, the app is killed mid-sync, or the device details upload fails.
+- Android: a failing upload batch is tried once per sync cycle instead of up to 100 times.
+- Android: `getStats` no longer returns 0 for the average resting heart rate.
+- Android: `postDemographic` accepts `gender` in any letter case (for example `"male"`).
+- Android: `deauthenticate` clears every copy of the sign-in and waits for a running sync to finish, so nothing is sent or written for the old profile afterwards.
+- Android: the sync on device boot no longer runs while signed out or with no sensors enabled, and a sync requested while an earlier one was waiting to retry now runs straight away.
+- Android: the foreground sync notification no longer shows the placeholder text "Title" and "Short description" when `notificationSettings` leaves them out; the Sahha SDK's default text is used instead.
+
+---
+
 ## 1.4.0
 
 Stable release of the 1.4.0 line, consolidating the 1.4.0-beta.1 and 1.4.0-beta.2 changes with the final native 1.4.0 SDKs.
