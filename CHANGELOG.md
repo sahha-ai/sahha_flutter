@@ -1,3 +1,29 @@
+## 1.5.1
+
+Moves to the native 1.5.1 SDKs: a fix for an iOS crash shortly after start-up, and `getDemographic`, `getScores` and `getBiomarkers` results that are the same on iOS and Android.
+
+### Added
+
+- iOS: `getScores` and `getBiomarkers` return every field the Sahha API sends, including fields the API adds after this release, as Android already does.
+- iOS: if HealthKit answers one of the SDK's requests twice, the SDK reports it to Sahha as an error starting "HealthKit repeated a completion", naming the call, the sensor where there is one, and both answers.
+
+### Changed
+
+- iOS: `getDemographic` now always returns the demographic as Sahha stores it: `gender` as `Male`, `Female` or `Gender Diverse`, and `birthDate` as a date-time such as `1990-05-20T00:00:00`. These are the values Android returns. For the first hour after `postDemographic`, earlier versions returned the strings the app had posted (for example `female` and `1990-05-20`) and switched to the stored form afterwards. If your app compares the result with what it posted, or reads `birthDate` as a plain date, allow for the stored form.
+- iOS: the first `getDemographic` after `postDemographic` reads from Sahha instead of the device, so it needs a connection. Without one it throws a `PlatformException`.
+- iOS: the JSON from `getScores` and `getBiomarkers` is now the API's response as it was sent. Keys are in the API's order and the same on every call, and `/` is no longer written as `\/` (a unit reads `mg/dL`, not `mg\/dL`). The values are the same as before, so an app that parses the JSON needs no change.
+- Updated iOS to 1.5.1 — check release notes https://github.com/sahha-ai/sahha-ios/releases
+- Updated Android to 1.5.1 — check release notes https://github.com/sahha-ai/sahha-android-sdk/releases
+
+### Fixed
+
+- iOS: an app could crash within seconds of `configure` or `authenticate` when HealthKit answered one of the SDK's requests twice. The SDK now takes the first answer and ignores a repeat.
+- iOS: after posting only `gender` or only `birthDate`, `getDemographic` returned just that field for up to an hour, even when the profile had the other one stored. It now returns both.
+- iOS: `getScores` no longer throws a `PlatformException` when a score or one of its factors has no value for `state`, `score`, `value` or `goal`. The score is returned with `null` in that field, as on Android.
+- Android: `getScores` and `getBiomarkers` now return an empty JSON array (`[]`) when there is nothing to return, the same as iOS. They returned `{}`. If your app compares the result with `'{}'` to detect "no data", check for an empty list instead.
+
+---
+
 ## 1.5.0
 
 Moves to the native 1.5.0 SDKs: fixes for HealthKit sync and background uploads on iOS (including iOS 27), and for memory use and sync reliability with Health Connect on Android.

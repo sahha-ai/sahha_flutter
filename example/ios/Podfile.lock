@@ -1,9 +1,9 @@
 PODS:
   - Flutter (1.0.0)
-  - Sahha (1.5.0)
-  - sahha_flutter (1.5.0):
+  - Sahha (1.5.1)
+  - sahha_flutter (1.5.1):
     - Flutter
-    - Sahha (= 1.5.0)
+    - Sahha (= 1.5.1)
 
 DEPENDENCIES:
   - Flutter (from `Flutter`)
@@ -21,8 +21,8 @@ EXTERNAL SOURCES:
 
 SPEC CHECKSUMS:
   Flutter: cabc95a1d2626b1b06e7179b784ebcf0c0cde467
-  Sahha: a91249886b2fb7d869d21da699ecfc4fb303aaea
-  sahha_flutter: 7013debcd7017e26f6a082fc57043270be900dd3
+  Sahha: aaaac11c9695dddbb9fc46c75f6c0cc3d348b1e4
+  sahha_flutter: fccda99f1cd7edce7b571f2dd4afd7d47c64b75c
 
 PODFILE CHECKSUM: d5320c24c4484b85c2fb41ba945f0c147dfe7cfc
 
