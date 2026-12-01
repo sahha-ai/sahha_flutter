@@ -1,6 +1,6 @@
-## 1.5.1
+## 1.5.2
 
-Moves to the native SDKs iOS 1.5.1 and Android 1.5.2: a fix for an iOS crash shortly after start-up, `getDemographic`, `getScores` and `getBiomarkers` results that are the same on iOS and Android, and a fix for a foreground service that Android refused.
+Moves to the native 1.5.2 SDKs: a fix for an iOS crash shortly after start-up, `getDemographic`, `getScores` and `getBiomarkers` results that are the same on iOS and Android, and a fix for a foreground service that Android refused.
 
 ### Added
 
@@ -12,7 +12,7 @@ Moves to the native SDKs iOS 1.5.1 and Android 1.5.2: a fix for an iOS crash sho
 - iOS: `getDemographic` now always returns the demographic as Sahha stores it: `gender` as `Male`, `Female` or `Gender Diverse`, and `birthDate` as a date-time such as `1990-05-20T00:00:00`. These are the values Android returns. For the first hour after `postDemographic`, earlier versions returned the strings the app had posted (for example `female` and `1990-05-20`) and switched to the stored form afterwards. If your app compares the result with what it posted, or reads `birthDate` as a plain date, allow for the stored form.
 - iOS: the first `getDemographic` after `postDemographic` reads from Sahha instead of the device, so it needs a connection. Without one it throws a `PlatformException`.
 - iOS: the JSON from `getScores` and `getBiomarkers` is now the API's response as it was sent. Keys are in the API's order and the same on every call, and `/` is no longer written as `\/` (a unit reads `mg/dL`, not `mg\/dL`). The values are the same as before, so an app that parses the JSON needs no change.
-- Updated iOS to 1.5.1 — check release notes https://github.com/sahha-ai/sahha-ios/releases
+- Updated iOS to 1.5.2 — check release notes https://github.com/sahha-ai/sahha-ios/releases
 - Android: diagnostic reports now say whether Android will let sync run as a `health` foreground service.
 - Updated Android to 1.5.2 — check release notes https://github.com/sahha-ai/sahha-android-sdk/releases
 
