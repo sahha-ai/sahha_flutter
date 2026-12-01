@@ -1,6 +1,6 @@
 ## 1.5.1
 
-Moves to the native 1.5.1 SDKs: a fix for an iOS crash shortly after start-up, and `getDemographic`, `getScores` and `getBiomarkers` results that are the same on iOS and Android.
+Moves to the native SDKs iOS 1.5.1 and Android 1.5.2: a fix for an iOS crash shortly after start-up, `getDemographic`, `getScores` and `getBiomarkers` results that are the same on iOS and Android, and a fix for a foreground service that Android refused.
 
 ### Added
 
@@ -13,7 +13,8 @@ Moves to the native 1.5.1 SDKs: a fix for an iOS crash shortly after start-up, a
 - iOS: the first `getDemographic` after `postDemographic` reads from Sahha instead of the device, so it needs a connection. Without one it throws a `PlatformException`.
 - iOS: the JSON from `getScores` and `getBiomarkers` is now the API's response as it was sent. Keys are in the API's order and the same on every call, and `/` is no longer written as `\/` (a unit reads `mg/dL`, not `mg\/dL`). The values are the same as before, so an app that parses the JSON needs no change.
 - Updated iOS to 1.5.1 — check release notes https://github.com/sahha-ai/sahha-ios/releases
-- Updated Android to 1.5.1 — check release notes https://github.com/sahha-ai/sahha-android-sdk/releases
+- Android: diagnostic reports now say whether Android will let sync run as a `health` foreground service.
+- Updated Android to 1.5.2 — check release notes https://github.com/sahha-ai/sahha-android-sdk/releases
 
 ### Fixed
 
@@ -21,6 +22,8 @@ Moves to the native 1.5.1 SDKs: a fix for an iOS crash shortly after start-up, a
 - iOS: after posting only `gender` or only `birthDate`, `getDemographic` returned just that field for up to an hour, even when the profile had the other one stored. It now returns both.
 - iOS: `getScores` no longer throws a `PlatformException` when a score or one of its factors has no value for `state`, `score`, `value` or `goal`. The score is returned with `null` in that field, as on Android.
 - Android: `getScores` and `getBiomarkers` now return an empty JSON array (`[]`) when there is nothing to return, the same as iOS. They returned `{}`. If your app compares the result with `'{}'` to detect "no data", check for an empty list instead.
+- Android: on Android 14 and later, sync no longer asks for a `health` foreground service that Android refuses. When the app holds none of the permissions that type needs (the SDK declares `ACTIVITY_RECOGNITION`), sync runs without one, and WorkManager no longer logs a `SecurityException` on every sync.
+- Android: after such a refusal the SDK went on as if sync were a foreground service. It now checks that the service really started. When it has not, a sync cycle that runs after the app is left reads Health Connect only if background read is granted.
 
 ---
 
